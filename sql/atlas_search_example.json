@@ -1,0 +1,12 @@
+[
+  {"$search":{"index":"alerts","compound":{
+    "must":[{"text":{"path":"explanation","query":"down"}}],
+    "filter":[
+      {"equals":{"path":"pair","value":"BTCUSDT"}},
+      {"equals":{"path":"alert","value":true}}
+    ]
+  }}},
+  {"$sort":{"time":-1}},
+  {"$limit":20},
+  {"$project":{"_id":0,"pair":1,"time":1,"volume":1,"return_pct":1,"explanation":1}}
+]

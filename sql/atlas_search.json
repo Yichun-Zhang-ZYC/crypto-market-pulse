@@ -1,0 +1,11 @@
+{
+  "mappings": {
+    "dynamic": false,
+    "fields": {
+      "explanation": {"type":"string"},
+      "pair":{"type":"token"},
+      "time":{"type":"date"},
+      "alert":{"type":"boolean"}
+    }
+  }
+}

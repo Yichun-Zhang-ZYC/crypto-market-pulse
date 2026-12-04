@@ -1,0 +1,42 @@
+[
+  {
+    "pair": "BTCUSDT",
+    "date": "2025-10-09",
+    "spark_parquet_duckdb_volume": 21559.360070000024,
+    "mongodb_volume": 21559.360070000002,
+    "absolute_difference": 2.1827872842550278e-11,
+    "trades": 4231167,
+    "minutes": 1440,
+    "passed": true
+  },
+  {
+    "pair": "BTCUSDT",
+    "date": "2025-10-10",
+    "spark_parquet_duckdb_volume": 64171.939269999995,
+    "mongodb_volume": 64171.93927,
+    "absolute_difference": 7.275957614183426e-12,
+    "trades": 11404522,
+    "minutes": 1440,
+    "passed": true
+  },
+  {
+    "pair": "ETHUSDT",
+    "date": "2025-10-09",
+    "spark_parquet_duckdb_volume": 515978.18289999984,
+    "mongodb_volume": 515978.1829,
+    "absolute_difference": 1.7462298274040222e-10,
+    "trades": 5181361,
+    "minutes": 1440,
+    "passed": true
+  },
+  {
+    "pair": "ETHUSDT",
+    "date": "2025-10-10",
+    "spark_parquet_duckdb_volume": 1493971.0244000005,
+    "mongodb_volume": 1493971.0244,
+    "absolute_difference": 4.656612873077393e-10,
+    "trades": 12594514,
+    "minutes": 1440,
+    "passed": true
+  }
+]

@@ -1,0 +1,7 @@
+pyspark==3.5.5
+duckdb>=1.2,<2
+pymongo>=4.10,<5
+streamlit>=1.42,<2
+websocket-client>=1.8,<2
+scikit-learn>=1.6,<2
+pandas>=2.2,<3

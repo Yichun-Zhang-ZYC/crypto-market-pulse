@@ -1,0 +1,6 @@
+{
+  "source": "Coinbase Advanced Trade public market_trades",
+  "products": ["BTC-USD", "ETH-USD"],
+  "configured_capture_seconds": 220,
+  "trade_updates_received": 9409
+}

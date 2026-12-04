@@ -1,0 +1,11 @@
+data/
+.venv/
+__pycache__/
+.ipynb_checkpoints/
+.env
+.env.*
+*.log
+*.mp4
+*.zip
+output/replay.csv
+output/rolling.csv

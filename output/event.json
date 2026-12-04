@@ -1,0 +1,18 @@
+[
+  {
+    "pair": "BTCUSDT",
+    "worst_minute": "2025-10-10 21:19:00+00:00",
+    "worst_return": -4.55605336363864,
+    "alerts_in_prior_hour": 23,
+    "first_prior_alert": "2025-10-10 20:50:00+00:00",
+    "lead_minutes": 29
+  },
+  {
+    "pair": "ETHUSDT",
+    "worst_minute": "2025-10-10 21:16:00+00:00",
+    "worst_return": -3.7552508091879897,
+    "alerts_in_prior_hour": 16,
+    "first_prior_alert": "2025-10-10 20:50:00+00:00",
+    "lead_minutes": 26
+  }
+]
