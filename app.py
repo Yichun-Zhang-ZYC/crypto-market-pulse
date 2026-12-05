@@ -8,7 +8,10 @@ import streamlit as st
 
 from pulse.store import database
 
-OUT = Path("output")
+OUT = Path(__file__).resolve().parent / "output"
+REPLAY = OUT / "replay.csv"
+if not REPLAY.exists():
+    REPLAY = OUT / "demo_replay.csv.gz"
 st.set_page_config(page_title="Crypto Market Pulse", page_icon="◈", layout="wide")
 st.title("Crypto Market Pulse")
 st.caption("Market surveillance · BTC and ETH · UTC")
@@ -16,18 +19,20 @@ history, monitor, checks = st.tabs(["Historical replay", "MongoDB monitor", "Val
 
 
 @st.cache_data
-def results():
-    return pd.read_csv(OUT / "replay.csv", parse_dates=["time"])
+def results(path, modified):
+    return pd.read_csv(path, parse_dates=["time"])
 
 
 with history:
-    if not (OUT / "replay.csv").exists():
+    if not REPLAY.exists():
         st.info("Generate the replay with python -m pulse.model.")
     else:
         pair = st.selectbox("Pair", ["BTCUSDT", "ETHUSDT"])
         date = st.selectbox("UTC date", ["2025-10-10", "2025-10-09"])
         focus = st.checkbox("Zoom to 20:30–22:30 UTC", value=True)
-        frame = results().query("pair == @pair and date == @date")
+        if REPLAY.suffix == ".gz":
+            st.caption("Historical snapshot from October 2025")
+        frame = results(REPLAY, REPLAY.stat().st_mtime_ns).query("pair == @pair and date == @date")
         frame = frame[frame.time.dt.hour.between(20, 22) & (
             (frame.time.dt.hour != 20) | (frame.time.dt.minute >= 30)) & (
             (frame.time.dt.hour != 22) | (frame.time.dt.minute <= 30))] if focus else frame
@@ -45,26 +50,40 @@ with history:
         st.dataframe(flagged[["time", "return_pct", "volume", "trades", "z_volume", "model_score"]],
                      hide_index=True, use_container_width=True)
 
-with monitor:
-    source = st.selectbox("Feed", ["Coinbase live / Binance reference", "Binance Spark stream replay", "Binance tick replay"])
-    market = st.selectbox("Market", ["All", "BTCUSDT", "ETHUSDT"])
-    only = st.checkbox("Alerts only", True)
-    st.button("Refresh feed")
-    conditions = {"source": source}
-    if only:
-        conditions["alert"] = True
+@st.fragment(run_every="10s")
+def monitor_feed(source, market, only):
+    scope = {"source": source}
     if market != "All":
-        conditions["pair"] = market
+        scope["pair"] = market
+    conditions = {**scope, "alert": True} if only else scope
     try:
-        docs = list(database().windows.find(conditions, {"_id": 0, "source": 0, "date": 0})
-                    .sort("time", -1).limit(100))
+        db = database()
+        with db.client:
+            latest = db.windows.find_one(scope, {"_id": 0, "time": 1}, sort=[("time", -1)])
+            docs = list(db.windows.find(conditions, {"_id": 0, "source": 0, "date": 0})
+                        .sort("time", -1).limit(100))
     except PyMongoError:
-        docs = []
-        st.info("MongoDB is unavailable. Start the local server or configure the Atlas connection in your environment.")
+        st.info("MongoDB is unavailable. Start the local server or configure Atlas.")
+        return
+    st.caption("Refreshes every 10 seconds · Last checked " + pd.Timestamp.now(tz="UTC").strftime("%H:%M:%S UTC"))
+    if latest:
+        moment = pd.Timestamp(latest["time"])
+        st.metric("Latest finalized window start", moment.strftime("%Y-%m-%d %H:%M UTC"))
+        if source.startswith("Coinbase"):
+            seconds = (pd.Timestamp.now(tz="UTC") - moment).total_seconds()
+            if seconds > 300:
+                st.warning("The latest live window is over five minutes old. Check the feed and Spark job.")
     if docs:
         st.dataframe(docs, hide_index=True, use_container_width=True)
     else:
         st.caption("No documents match this selection.")
+
+
+with monitor:
+    source = st.selectbox("Feed", ["Coinbase live / Binance reference", "Binance Spark stream replay", "Binance tick replay"])
+    market = st.selectbox("Market", ["All", "BTCUSDT", "ETHUSDT"])
+    only = st.checkbox("Alerts only", value=False)
+    monitor_feed(source, market, only)
 
 with checks:
     for title, filename in [("Exchange candle reconciliation", "reconcile.csv"), ("Detector comparison", "evaluation.csv"),

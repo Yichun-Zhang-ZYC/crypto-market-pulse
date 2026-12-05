@@ -27,6 +27,10 @@ Archive source and schema are at [Binance Public Data](https://github.com/binanc
 
 The implemented scope covers one stress event and two pairs. Real-time Spark processing is the big-data criterion. The project uses local Spark and MongoDB Community for verification. Atlas is configurable as a destination. GKE/GCS, Atlas Search execution, long-horizon backfills, March 2020 and May 2022 replays, regime-specific training, and the Claude MCP integration are outside the verified scope. Isolation Forest is the AI step. Live USD trades are screened against older Binance USDT data as a reference experiment. Native prices remain in their quoted currencies. No venue-lag, price-equivalence, or cross-venue alert-quality claim is made.
 
+## Dashboard demo
+
+[Open Crypto Market Pulse on Streamlit Community Cloud](https://crypto-market-pulse-kely.streamlit.app/). The public dashboard loads the bundled two-day historical snapshot. The live monitor runs with the Coinbase collector, Spark and MongoDB described below.
+
 ## Run
 
 Python 3.11–3.12, Java 17 or 21, and Docker with Compose (or a local MongoDB server). Allow roughly 3 GB of disk for archives, intermediate data and replay files. Use a machine with about 8 GB of RAM for the Spark replay. Run in the repository root.
@@ -45,7 +49,7 @@ python -m pulse.store
 python -m streamlit run app.py
 ```
 
-For Atlas, set `MONGO_URI` in your local environment before launching the Mongo writer, stream and app. Use your existing free-tier deployment, allow your client IP and provide a database user scoped to `crypto_market_pulse`. For optional Atlas Search, create the `alerts` index on `windows` using `sql/atlas_search.json` and run the supplied search aggregation. Store secrets outside project files and screen recordings.
+For Atlas, set `MONGO_URI` in your local environment before launching the Mongo writer, stream and app. Use your existing free-tier deployment, allow your client IP and provide a database user scoped to `crypto_market_pulse`. For optional Atlas Search, create the `alerts` index on `windows` using `sql/atlas_search.json` and run the supplied search aggregation. After the index is queryable, run `python -m pulse.verify_atlas_search` to compare search results with a normal MongoDB filter. Store secrets outside project files and screen recordings.
 
 Replay a 17-minute event excerpt with the streaming engine:
 
@@ -62,9 +66,9 @@ python -m pulse.stream live
 python -m pulse.feed live
 ```
 
-Check the **MongoDB monitor** tab and select the live source after several minutes. One-minute event-time windows finalize after a two-minute watermark plus processing time. A finite input leaves the most recent windows open. Disconnects stop watermark progress until new trades arrive. Keep the checkpoint and inbox together for restart. Point `PULSE_STREAM_ROOT` at an empty directory for an independent rerun. Stop local infrastructure with `docker compose down` when finished.
+Open [the local dashboard](http://localhost:8501), choose **MongoDB monitor**, and select the Coinbase source. The view refreshes every 10 seconds and shows the latest finalized window in UTC. Leave **Alerts only** off during the demo so ordinary windows are visible. Start the collector at least three minutes before showing this view. One-minute event-time windows finalize after a two-minute watermark plus processing time. A finite input leaves the most recent windows open. Disconnects stop watermark progress until new trades arrive. Keep the checkpoint and inbox together for restart. Point `PULSE_STREAM_ROOT` at an empty directory for an independent rerun. Stop local infrastructure with `docker compose down` when finished.
 
-For the notebook, install `jupyterlab matplotlib` into the environment and open `notebooks/eda.ipynb`. The standalone presentation and evidence tables are included.
+The notebook includes saved plots and tables for review on GitHub. To rerun it after generating local data, install `jupyterlab matplotlib` and open `notebooks/eda.ipynb`. The standalone presentation and evidence tables are included.
 
 ## Design and validation
 

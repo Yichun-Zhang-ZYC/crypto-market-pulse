@@ -4,6 +4,7 @@
     "fields": {
       "explanation": {"type":"string"},
       "pair":{"type":"token"},
+      "source":{"type":"token"},
       "time":{"type":"date"},
       "alert":{"type":"boolean"}
     }
