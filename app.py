@@ -1,4 +1,6 @@
 """Streamlit market surveillance demo."""
+import json
+import os
 from pathlib import Path
 
 import altair as alt
@@ -83,7 +85,10 @@ with monitor:
     source = st.selectbox("Feed", ["Coinbase live / Binance reference", "Binance Spark stream replay", "Binance tick replay"])
     market = st.selectbox("Market", ["All", "BTCUSDT", "ETHUSDT"])
     only = st.checkbox("Alerts only", value=False)
-    monitor_feed(source, market, only)
+    if REPLAY.suffix == ".gz" and not os.environ.get("MONGO_URI"):
+        st.info("This deployment shows historical replay. The Coinbase monitor runs with the local Spark and MongoDB pipeline.")
+    else:
+        monitor_feed(source, market, only)
 
 with checks:
     for title, filename in [("Exchange candle reconciliation", "reconcile.csv"), ("Detector comparison", "evaluation.csv"),
@@ -94,3 +99,8 @@ with checks:
     if (OUT / "sql_mql_check.json").exists():
         st.subheader("Daily totals computed independently with SQL and MQL")
         st.dataframe(pd.read_json(OUT / "sql_mql_check.json"), hide_index=True, use_container_width=True)
+
+    if (OUT / "atlas_volume_check.json").exists():
+        st.subheader("Hosted Atlas replay check")
+        evidence = json.loads((OUT / "atlas_volume_check.json").read_text())
+        st.dataframe(evidence["checks"], hide_index=True, use_container_width=True)

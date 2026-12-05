@@ -1,0 +1,5 @@
+[
+  {"$match":{"source":"Binance tick replay"}},
+  {"$group":{"_id":{"pair":"$pair","date":"$date"},"volume":{"$sum":"$volume"},"trades":{"$sum":"$trades"},"minutes":{"$sum":1}}},
+  {"$sort":{"_id.pair":1,"_id.date":1}}
+]

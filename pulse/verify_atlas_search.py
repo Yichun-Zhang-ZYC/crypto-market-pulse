@@ -22,8 +22,6 @@ def main():
     if not indexes or not indexes[0].get("queryable"):
         raise SystemExit("Atlas Search index 'alerts' is not queryable.")
     pipeline = json.loads(Path("sql/atlas_search_example.json").read_text())
-    pipeline[0]["$search"]["compound"]["filter"].append(
-        {"equals": {"path": "source", "value": "Binance tick replay"}})
     rows = list(windows.aggregate(pipeline))
     expected = list(windows.find({"source": "Binance tick replay", "pair": "BTCUSDT", "alert": True,
                                   "return_pct": {"$lt": 0}}, {"_id": 0, "time": 1}).sort("time", -1).limit(20))

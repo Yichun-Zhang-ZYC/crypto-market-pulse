@@ -1,0 +1,48 @@
+{
+  "verified_utc_date": "2026-12-05",
+  "cluster_tier": "Free",
+  "ingestion": "Atlas Data Explorer extended JSON upload of scored replay windows",
+  "query": "sql/atlas_daily_volume.json",
+  "checks": [
+    {
+      "pair": "BTCUSDT",
+      "date": "2025-10-09",
+      "spark_parquet_duckdb_volume": 21559.360070000024,
+      "atlas_mql_volume": 21559.36007,
+      "absolute_difference": 2.546585164964199e-11,
+      "trades": 4231167,
+      "minutes": 1440,
+      "passed": true
+    },
+    {
+      "pair": "BTCUSDT",
+      "date": "2025-10-10",
+      "spark_parquet_duckdb_volume": 64171.939269999995,
+      "atlas_mql_volume": 64171.93927,
+      "absolute_difference": 7.275957614183426e-12,
+      "trades": 11404522,
+      "minutes": 1440,
+      "passed": true
+    },
+    {
+      "pair": "ETHUSDT",
+      "date": "2025-10-09",
+      "spark_parquet_duckdb_volume": 515978.18289999984,
+      "atlas_mql_volume": 515978.1829,
+      "absolute_difference": 1.7462298274040222e-10,
+      "trades": 5181361,
+      "minutes": 1440,
+      "passed": true
+    },
+    {
+      "pair": "ETHUSDT",
+      "date": "2025-10-10",
+      "spark_parquet_duckdb_volume": 1493971.0244000005,
+      "atlas_mql_volume": 1493971.0244,
+      "absolute_difference": 4.656612873077393e-10,
+      "trades": 12594514,
+      "minutes": 1440,
+      "passed": true
+    }
+  ]
+}

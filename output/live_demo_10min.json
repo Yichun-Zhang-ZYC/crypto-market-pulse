@@ -1,0 +1,51 @@
+{
+  "source": "Coinbase live / Binance reference",
+  "windows": 16,
+  "alerts": 8,
+  "first": "2026-12-05 16:10:00+00:00",
+  "last": "2026-12-05 16:17:00+00:00",
+  "configured_capture_seconds": 600,
+  "trade_updates_received": 57353,
+  "nonempty_microbatches": [
+    {
+      "batch_id": 16,
+      "windows": 2,
+      "alerts": 0
+    },
+    {
+      "batch_id": 22,
+      "windows": 2,
+      "alerts": 0
+    },
+    {
+      "batch_id": 28,
+      "windows": 2,
+      "alerts": 1
+    },
+    {
+      "batch_id": 34,
+      "windows": 2,
+      "alerts": 1
+    },
+    {
+      "batch_id": 40,
+      "windows": 2,
+      "alerts": 2
+    },
+    {
+      "batch_id": 46,
+      "windows": 2,
+      "alerts": 2
+    },
+    {
+      "batch_id": 52,
+      "windows": 2,
+      "alerts": 0
+    },
+    {
+      "batch_id": 58,
+      "windows": 2,
+      "alerts": 2
+    }
+  ]
+}

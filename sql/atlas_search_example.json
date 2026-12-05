@@ -3,6 +3,7 @@
     "must":[{"text":{"path":"explanation","query":"down"}}],
     "filter":[
       {"equals":{"path":"pair","value":"BTCUSDT"}},
+      {"equals":{"path":"source","value":"Binance tick replay"}},
       {"equals":{"path":"alert","value":true}}
     ]
   }}},
